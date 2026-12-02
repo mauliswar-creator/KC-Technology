@@ -17,3 +17,6 @@ next-env.d.ts
 desktop.ini
 Thumbs.db
 .vercel
+
+# Lighthouse reports
+/perf/

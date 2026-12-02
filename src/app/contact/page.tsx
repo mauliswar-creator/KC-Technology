@@ -8,7 +8,7 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/animations/Reveal"
 
 export const metadata = pageMeta(
   "Contact Us",
-  "Contact KC Technology, Bikshandarkoil, Trichy. Call +91 9962899770, email kctechkctech@gmail.com, or send an enquiry about courses, PhD research or IT services.",
+  "Contact KC Technology, Trichy. Call +91 9962899770, email kctechkctech@gmail.com, or send an enquiry about courses, PhD research or IT services.",
   "/contact",
 );
 
@@ -50,7 +50,6 @@ export default async function ContactPage({ searchParams }: Search) {
                     </a>
                   ))}
                 </div>
-                <span className="mt-4 text-sm text-muted">{cta}</span>
               </div>
             </RevealItem>
           ))}
