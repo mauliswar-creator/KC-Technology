@@ -87,15 +87,20 @@ const contact = html["/contact"];
 record("TC21", "Contact page has tel: links for both numbers and a mailto link",
   contact.includes('href="tel:+918637405513"') && contact.includes('href="tel:+919962899770"') && contact.includes('href="mailto:kctechkctech@gmail.com"'));
 
-// API
-const post = (body) => fetch(base + "/api/enquiry", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-let r = await post({ name: "A" });
-record("TC19", "API rejects invalid input with 422", r.status === 422);
-r = await post({ name: "Test User", email: "t@example.com", phone: "+91 98765 43210", subject: "Mechanical Engineering", course: "API 510", message: "Automated test enquiry", website: "", startedAt: Date.now() - 10000 });
-const j = await r.json();
-record("TC20", "Valid Mechanical enquiry: real send (200) or honest 503 when SMTP is not configured", (r.status === 200 && j.ok) || (r.status === 503 && j.ok === false), `${r.status} ${JSON.stringify(j)}`);
-r = await post({ name: "Bot", email: "b@example.com", phone: "+91 98765 43210", subject: "General Enquiry", message: "spam spam spam", website: "x", startedAt: 1 });
-record("SPAM", "Honeypot submission rejected", r.status >= 400);
+// Enquiry forms -> Web3Forms (client-side submit). The key is inlined into the JS at build time.
+const formPages = ["/contact", "/apply", "/courses/python", "/mechanical-engineering", ...mechSlugs.map((s) => `/mechanical-engineering/${s}`)];
+const chunkUrls = new Set();
+for (const p of formPages) for (const m of html[p].matchAll(/"(\/_next\/static\/[^"]+\.js)"/g)) chunkUrls.add(m[1]);
+let hasEndpoint = false, hasKey = false;
+for (const u of chunkUrls) {
+  const t = await (await fetch(base + u)).text();
+  if (t.includes("api.web3forms.com/submit")) hasEndpoint = true;
+  if (/access_key/.test(t) && /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/.test(t)) hasKey = true;
+}
+record("TC19", "Every enquiry page ships the form (name, email, phone, subject, course, message fields)", formPages.every((p) => ["id=\"name\"", "id=\"email\"", "id=\"phone\"", "id=\"subject\"", "id=\"course\"", "id=\"message\""].every((f) => html[p].includes(f))));
+record("TC20a", "Form code posts to api.web3forms.com/submit", hasEndpoint);
+record("TC20b", "Web3Forms access key is configured in this build", hasKey, hasKey ? "" : "set NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY and rebuild");
+record("NO-LEGACY", "Old /api/enquiry route is gone", (await fetch(base + "/api/enquiry", { method: "POST" })).status === 404);
 
 for (const p of ["/sitemap.xml", "/robots.txt"]) {
   const t = await (await fetch(base + p)).text();

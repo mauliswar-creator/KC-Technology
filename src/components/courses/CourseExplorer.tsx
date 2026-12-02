@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { Search, X } from "lucide-react";
 import { courseCategories, courses, type CourseCategory } from "@/data/courses";
 import { CourseCard } from "@/components/ui/CourseCard";
@@ -12,7 +11,6 @@ type Props = { showSearch?: boolean; initialCategory?: CourseCategory | "all" };
 export function CourseExplorer({ showSearch = false, initialCategory = "all" }: Props) {
   const [category, setCategory] = useState<CourseCategory | "all">(initialCategory);
   const [query, setQuery] = useState("");
-  const reduce = useReducedMotion();
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -61,17 +59,10 @@ export function CourseExplorer({ showSearch = false, initialCategory = "all" }: 
                 onClick={() => setCategory(c.id)}
                 className={cn(
                   "relative rounded-full px-4 py-2 text-sm font-medium transition",
-                  active ? "text-white" : "bg-white text-slate-600 ring-1 ring-slate-200 hover:text-primary hover:ring-primary/40",
+                  active ? "bg-gradient-to-r from-primary to-secondary text-white shadow-glow" : "bg-white text-slate-600 ring-1 ring-slate-200 hover:text-primary hover:ring-primary/40",
                 )}
               >
-                {active && (
-                  <motion.span
-                    layoutId={`cat-pill-${showSearch ? "page" : "home"}`}
-                    className="absolute inset-0 -z-0 rounded-full bg-gradient-to-r from-primary to-secondary shadow-glow"
-                    transition={{ type: "spring", stiffness: 400, damping: 34 }}
-                  />
-                )}
-                <span className="relative">{c.label}</span>
+                {c.label}
               </button>
             );
           })}
@@ -81,19 +72,13 @@ export function CourseExplorer({ showSearch = false, initialCategory = "all" }: 
         </p>
       </div>
 
-      <motion.ul layout={!reduce} className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {results.map((c) => (
-            <motion.li
-              key={c.slug}
-              layout={!reduce}
-              initial={reduce ? false : { opacity: 0, scale: 0.94, y: 16 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            >
+            <li key={c.slug} className="anim-fade-up">
               <CourseCard course={c} />
-            </motion.li>
+            </li>
           ))}
-      </motion.ul>
+      </ul>
 
       {results.length === 0 && (
         <div className="mx-auto mt-6 max-w-md rounded-2xl border border-dashed border-slate-300 p-8 text-center">

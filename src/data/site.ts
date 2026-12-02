@@ -10,6 +10,8 @@ export const site = {
     "KC Technology, Trichy offers IT courses, Mechanical Engineering training & certification preparation (NDT, welding inspection, API, corrosion, metallurgy), PhD & research assistance and IT services.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.kctechnologies.in").replace(/\/$/, ""),
   domainLabel: "www.kctechnologies.in",
+  /** Official website, shown as a link in the footer regardless of environment. */
+  domainUrl: "https://www.kctechnologies.in",
   /** Primary number (listed on both the old website and the brochure). */
   phone: "+91 9962899770",
   phoneHref: "tel:+919962899770",

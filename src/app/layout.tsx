@@ -6,6 +6,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PageTransition } from "@/components/animations/PageTransition";
 import { ScrollProgress } from "@/components/animations/ScrollProgress";
+import { RevealObserver } from "@/components/animations/RevealObserver";
 import { CourseOptions } from "@/components/forms/CourseOptions";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -57,7 +58,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="sr-only z-[100] rounded-lg bg-white px-4 py-2 text-primary focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
           Skip to content
         </a>
+        <noscript>
+          <style>{"[data-reveal],[data-reveal-group]>[data-reveal-item]{opacity:1!important}"}</style>
+        </noscript>
         <ScrollProgress />
+        <RevealObserver />
         <Navbar />
         <main id="main">
           <PageTransition>{children}</PageTransition>

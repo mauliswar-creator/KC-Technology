@@ -13,7 +13,7 @@ PhD & research assistance, and IT services.
 | Animation | CSS keyframes + Framer Motion | Hero headlines, page transitions, image reveals and NDT diagrams are CSS, so they paint before JavaScript loads. Framer Motion handles scroll reveals, menus, the FAQ accordion and course filters |
 | 3D | three.js + @react-three/fiber | Homepage hero only, loaded lazily on the client |
 | Forms | React Hook Form + Zod | One schema validates on both client and server |
-| Email | Nodemailer (SMTP) | Delivers enquiries to the KC Technology inbox |
+| Enquiries | Web3Forms | Every form submits to `https://api.web3forms.com/submit`; enquiries arrive in the KC Technology inbox |
 | Icons | lucide-react | |
 
 No new dependencies were added for the Mechanical Engineering department.
@@ -40,7 +40,7 @@ Requires Node.js 18.18+ (tested on Node 22).
 
 ```bash
 npm install
-cp .env.example .env.local     # then fill in SMTP values
+cp .env.example .env.local     # then add your Web3Forms access key
 npm run dev                    # http://localhost:3000
 ```
 
@@ -62,19 +62,17 @@ See `.env.example`. **Never commit `.env.local`.**
 | Variable | Required | Description |
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | Production | Public URL. Defaults to `https://www.kctechnologies.in`. Used for canonical links, sitemap and Open Graph |
-| `SMTP_HOST` / `SMTP_PORT` / `SMTP_SECURE` | Yes | SMTP server, e.g. `smtp.gmail.com`, `465`, `true` |
-| `SMTP_USER` / `SMTP_PASS` | Yes | SMTP login. For Gmail use an **App Password** (Google Account → Security → 2-Step Verification → App passwords) |
-| `ENQUIRY_TO_EMAIL` | Yes | Inbox that receives enquiries |
-| `ENQUIRY_FROM_EMAIL` | No | From address (defaults to `SMTP_USER`) |
+| `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` | Yes | Your Web3Forms access key (create one at https://web3forms.com for the inbox that should receive enquiries). Web3Forms keys are designed for browser use, so it is a `NEXT_PUBLIC_` variable. It is inlined at build time, so rebuild after changing it |
 
-If SMTP is not configured, the form **does not** pretend to succeed. The API returns 503 and asks the visitor to call or email instead.
+If the key is missing, the form **does not** pretend to succeed: it shows an "unavailable, please call or email" message. Success is shown only when Web3Forms answers `success: true`.
 
-## Enquiry backend (`/api/enquiry`)
+## Enquiries (Web3Forms)
 
-- Fields: name, email, phone, subject (IT Courses, Mechanical Engineering, PhD Research, IT Services, Admission, General Enquiry), course or training interest, and message.
-- Zod validation on the server, a honeypot field, a minimum time-to-submit check, and a per-IP rate limit (5 per 10 minutes, kept in memory per server instance).
-- The email is HTML-escaped, and Reply-To is the visitor's address.
-- The form appears on Contact, Apply, every IT course page, the Mechanical Engineering landing page and every Mechanical detail page. Links such as `/contact?subject=Mechanical%20Engineering&course=API%20510` pre-fill it.
+- All forms (Contact, Apply, every IT course page, the Mechanical Engineering landing page and every Mechanical detail page) use one component, `src/components/forms/EnquiryForm.tsx`, which submits through `src/lib/web3forms.ts` to `https://api.web3forms.com/submit`.
+- Fields: name, email, phone, enquiry type (IT Courses, Mechanical Engineering, PhD Research, IT Services, Admission, General Enquiry), course or training interest, and message. Validation uses Zod in the browser; Web3Forms also checks on its side.
+- Spam protection: a hidden honeypot field, a minimum time-to-submit check, and Web3Forms' own filtering.
+- In the Web3Forms dashboard you can restrict the key to your domain and add auto-reply or reCAPTCHA/hCaptcha.
+- Links such as `/contact?subject=Mechanical%20Engineering&course=API%20510` pre-fill the form.
 
 ## Mechanical Engineering department
 
@@ -105,7 +103,6 @@ src/
     about/ courses/ courses/[slug]/
     mechanical-engineering/ mechanical-engineering/[slug]/
     phd-research/ it-services/ contact/ apply/
-    api/enquiry/route.ts    enquiry backend
     sitemap.ts robots.ts icon.svg not-found.tsx layout.tsx globals.css
   components/
     layout/                 Navbar, MobileMenu, Footer, PageHero
@@ -118,7 +115,7 @@ src/
     animations/             Reveal, PageTransition, ScrollProgress, AnimatedBackground
     three/                  HeroScene (R3F), HeroVisual (lazy loader + fallbacks)
   data/                     site.ts, courses.ts, content.ts, mechanical.ts
-  lib/                      enquiry-schema.ts, mailer.ts, seo.ts, utils.ts
+  lib/                      enquiry-schema.ts, web3forms.ts, seo.ts, utils.ts
 public/images/              brand/, courses/, mechanical/
 scripts/                    optimize-images.mjs, crop-brochure-images.mjs, lighthouse.sh
 TEST_REPORT.md              test cases and results for the Mechanical Engineering update
@@ -136,7 +133,7 @@ TEST_REPORT.md              test cases and results for the Mechanical Engineerin
 
 ### Vercel (recommended)
 1. Push the repository to GitHub and import it in Vercel.
-2. Add the environment variables from `.env.example` (Project → Settings → Environment Variables).
+2. Add `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` and `NEXT_PUBLIC_SITE_URL` (Project → Settings → Environment Variables), then redeploy so the key is built in.
 3. Add the domain `www.kctechnologies.in` under Project → Domains and update DNS as Vercel instructs.
 4. Deploy. Old `.html` URLs (`/about.html`, `/service.html`, …) redirect permanently to the new routes.
 
@@ -148,7 +145,7 @@ NODE_ENV=production npm start   # listens on PORT (default 3000)
 Put it behind Nginx or Apache as a reverse proxy, with HTTPS.
 
 ### Shared PHP-only hosting
-The enquiry API needs Node.js. On hosting that cannot run Node, deploy to Vercel and point the domain there with DNS.
+The site needs Node.js to run. On hosting that cannot run Node, deploy to Vercel and point the domain there with DNS. (The forms themselves need no server: they post straight to Web3Forms.)
 
 ## Backups
 

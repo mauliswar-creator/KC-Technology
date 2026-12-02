@@ -112,7 +112,7 @@ export function Footer() {
               </a>
             </li>
             <li>
-              <a href={site.url} className="flex items-center gap-3 text-slate-400 hover:text-cyan">
+              <a href={site.domainUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-slate-400 hover:text-cyan">
                 <Globe className="size-4 shrink-0 text-cyan" aria-hidden /> {site.domainLabel}
               </a>
             </li>

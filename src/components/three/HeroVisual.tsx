@@ -2,7 +2,6 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
-import { useReducedMotion } from "framer-motion";
 
 // three.js is only downloaded on the client and only for the hero, keeping other pages light.
 const HeroScene = dynamic(() => import("./HeroScene"), {
@@ -31,17 +30,22 @@ function supportsWebGL() {
 }
 
 export function HeroVisual() {
-  const reduce = useReducedMotion() ?? false;
-  const [state, setState] = useState<{ ready: boolean; webgl: boolean; compact: boolean }>({
+  const [state, setState] = useState<{ ready: boolean; webgl: boolean; compact: boolean; reduce: boolean }>({
     ready: false,
     webgl: false,
     compact: false,
+    reduce: false,
   });
 
   useEffect(() => {
-    setState({ ready: true, webgl: supportsWebGL(), compact: window.innerWidth < 768 });
+    setState({
+      ready: true,
+      webgl: supportsWebGL(),
+      compact: window.innerWidth < 768,
+      reduce: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    });
   }, []);
 
   if (!state.ready || !state.webgl) return <CoreFallback />;
-  return <HeroScene reduced={reduce} compact={state.compact} />;
+  return <HeroScene reduced={state.reduce} compact={state.compact} />;
 }

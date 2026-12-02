@@ -3,16 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu } from "lucide-react";
 import { nav } from "@/data/site";
 import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
 import { MobileMenu } from "./MobileMenu";
 import { cn } from "@/lib/utils";
-
-/** Pages whose top section is dark, so the nav starts transparent with light text. */
-const DARK_HERO = true;
 
 export function Navbar() {
   const pathname = usePathname();
@@ -34,7 +30,8 @@ export function Navbar() {
   }, [pathname]);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
-  const light = DARK_HERO && !scrolled;
+  // Every page starts with a dark hero, so the bar is transparent with light text until scrolled.
+  const light = !scrolled;
 
   const openMenu = (label: string) => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -72,16 +69,9 @@ export function Navbar() {
                     className={cn(
                       "relative whitespace-nowrap rounded-full px-3 py-2 text-[13.5px] font-medium transition-colors",
                       light ? "text-slate-200 hover:text-white" : "text-slate-600 hover:text-primary",
-                      active && (light ? "text-white" : "text-primary"),
+                      active && (light ? "bg-white/12 text-white" : "bg-light text-primary"),
                     )}
                   >
-                    {active && (
-                      <motion.span
-                        layoutId="nav-pill"
-                        className={cn("absolute inset-0 -z-10 rounded-full", light ? "bg-white/12" : "bg-light")}
-                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      />
-                    )}
                     {item.label}
                   </Link>
                   {hasChildren && (
@@ -97,29 +87,23 @@ export function Navbar() {
                     </button>
                   )}
                 </div>
-                <AnimatePresence>
-                  {hasChildren && open === item.label && (
-                    <motion.ul
-                      initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                      transition={{ duration: 0.18 }}
-                      className="absolute left-0 top-full mt-2 w-72 rounded-2xl border border-slate-200/80 bg-white p-2 shadow-xl"
-                      onKeyDown={(e) => e.key === "Escape" && setOpen(null)}
-                    >
-                      {item.children?.map((c) => (
-                        <li key={c.href}>
-                          <Link
-                            href={c.href}
-                            className="block rounded-xl px-3.5 py-2.5 text-sm text-slate-700 transition hover:bg-light hover:text-primary"
-                          >
-                            {c.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </motion.ul>
-                  )}
-                </AnimatePresence>
+                {hasChildren && open === item.label && (
+                  <ul
+                    className="anim-pop absolute left-0 top-full mt-2 w-72 rounded-2xl border border-slate-200/80 bg-white p-2 shadow-xl"
+                    onKeyDown={(e) => e.key === "Escape" && setOpen(null)}
+                  >
+                    {item.children?.map((c) => (
+                      <li key={c.href}>
+                        <Link
+                          href={c.href}
+                          className="block rounded-xl px-3.5 py-2.5 text-sm text-slate-700 transition hover:bg-light hover:text-primary"
+                        >
+                          {c.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             );
           })}
@@ -127,9 +111,9 @@ export function Navbar() {
 
         <div className="flex items-center gap-3">
           <span className="hidden sm:block">
-          <Button href="/apply" className="min-h-10 whitespace-nowrap px-5 py-2">
-            Apply Now
-          </Button>
+            <Button href="/apply" className="min-h-10 whitespace-nowrap px-5 py-2">
+              Apply Now
+            </Button>
           </span>
           <button
             type="button"

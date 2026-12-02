@@ -4,7 +4,8 @@ Date: 2 Dec 2026 · Build: `next build` (Next.js 15.5), served with `next start`
 
 How the tests were run:
 
-- **Automated:** `node scripts/site-check.mjs` checks routes, brand names, internal links, image URLs, brochure coverage, contact links, the enquiry API and SEO files (34 checks).
+- **Automated:** `node scripts/site-check.mjs` checks routes, brand names, internal links, image URLs, brochure coverage, contact links, that every form page ships the six fields and posts to Web3Forms with the key configured, and SEO files (35 checks, all pass).
+- **Automated (headless Chrome):** a UI script checks scroll reveals, hover lift on revealed cards, the scroll-progress bar, the FAQ accordion, course filters, the desktop dropdown, the NDT explorer, client-side navigation and the mobile menu (15 of 15 pass; the real-send step cannot run headless).
 - **Automated:** a browser-based layout scan loads 17 pages at 375, 768 and 1280 px and checks for horizontal overflow (51 loads).
 - **Manual:** browser checks of the desktop dropdown, NDT explorer, mobile menu, enquiry form and visual layout.
 - **Performance:** `scripts/page-weight.mjs` and `scripts/lighthouse.sh` (see Performance).
@@ -29,8 +30,8 @@ How the tests were run:
 | TC16 | Failure Analysis page | 200 | 200 | Pass | – |
 | TC17 | All relevant images load | No broken images | 311 image URLs (including optimised variants) return 200 | Pass | – |
 | TC18 | Animations work | Hero, reveals, hovers, NDT diagram motion | Seen in the browser; respects reduced motion | Pass | Hero, page and image-reveal animations moved to CSS |
-| TC19 | Form validation | Errors for empty or invalid fields | Client shows 4 field errors; API returns 422 for invalid input | Pass | – |
-| TC20 | Backend submission when configured | Email delivered | Not configured here. With no SMTP the API returns 503 and the form shows an honest "unavailable" message, never a fake success | **Pending** | Needs SMTP credentials (see README) |
+| TC19 | Form validation | Errors for empty or invalid fields | Client shows 4 field errors for an empty submit; all 12 form pages contain the six fields | Pass | – |
+| TC20 | Backend submission | Enquiry delivered through Web3Forms | One real test submission from the Contact page in the in-app browser: request to `https://api.web3forms.com/submit` returned 200, the success message appeared, and the form cleared. Subject and course were pre-filled from the link. Checking the inbox for the "TEST – website check" email is left to you | Pass | Web3Forms blocks non-browser clients (curl, headless Chrome) as "server-side", so it can only be exercised from a real browser. A network or CORS failure shows an honest error with the phone and email, never a fake success |
 | TC21 | Email and phone links | Correct tel:/mailto: | Both `tel:+918637405513` and `tel:+919962899770` plus `mailto:` on contact, footer, mobile menu and Mechanical pages | Pass | – |
 | TC22 | Footer links | Mechanical column with 8 working links | Present; all links resolve | Pass | – |
 | TC23 | Mobile navigation | Opens; Mechanical submenu; navigates; closes | Verified at 375 px: 9 Mechanical links, both phones, navigates and closes | Pass | – |
@@ -39,7 +40,7 @@ How the tests were run:
 | TC26 | No horizontal scrolling | scrollWidth equals viewport | 51/51 page and width combinations OK (`/contact` at 375 px rechecked separately after a load timeout) | Pass | – |
 | TC27 | No broken internal routes | 0 broken | 0 broken | Pass | – |
 | TC28 | No missing image references | 0 missing | 0 missing | Pass | – |
-| TC29 | No critical console errors | None | Only the expected 503 from the unconfigured email API | Pass | – |
+| TC29 | No critical console errors | None | None on the desktop and mobile headless-Chrome runs apart from the Web3Forms CORS block that headless Chrome triggers (see TC20) | Pass | – |
 | TC30 | Production build | Succeeds | `next build` succeeds (36 pages); `tsc` and ESLint clean | Pass | – |
 | TC31 | Performance testing | Measured | See Performance | Pass (measured) | Lighthouse could not complete on the old build, so before/after is by page weight only; Lighthouse TBT on JS-heavy pages is an open item |
 | TC32 | Existing pages still work | IT courses, PhD, IT services, about, apply, contact | All 200; course search and filters unchanged | Pass | – |

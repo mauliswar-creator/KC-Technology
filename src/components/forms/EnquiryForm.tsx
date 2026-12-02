@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
 import { enquirySchema, enquirySubjects, type EnquiryInput } from "@/lib/enquiry-schema";
+import { submitEnquiry } from "@/lib/web3forms";
 import { site } from "@/data/site";
 import { cn } from "@/lib/utils";
 
@@ -42,40 +42,29 @@ export function EnquiryForm({ defaultSubject = "General Enquiry", defaultCourse 
     handleSubmit,
     reset,
     setValue,
-    setError,
     formState: { errors, isSubmitting },
   } = useForm<EnquiryInput>({
     resolver: zodResolver(enquirySchema),
     defaultValues: { name: "", email: "", phone: "", subject: defaultSubject, course: defaultCourse, message: "", website: "", startedAt: 0 },
   });
 
-  // Record when the form became interactive (server rejects sub-3-second bot submissions).
+  // Record when the form became interactive (sub-3-second submissions are treated as bots).
   useEffect(() => {
     setValue("startedAt", Date.now());
   }, [setValue]);
 
   const onSubmit = async (data: EnquiryInput) => {
     setStatus({ type: "idle" });
-    try {
-      const res = await fetch("/api/enquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; fields?: Record<string, string[]> };
-      if (res.ok && json.ok) {
-        setStatus({ type: "success" });
-        reset({ name: "", email: "", phone: "", subject: defaultSubject, course: defaultCourse, message: "", website: "", startedAt: Date.now() });
-        return;
-      }
-      if (json.fields) {
-        for (const [k, v] of Object.entries(json.fields)) {
-          if (v?.[0]) setError(k as keyof EnquiryInput, { message: v[0] });
-        }
-      }
-      setStatus({ type: "error", message: json.error || "Something went wrong. Please try again." });
-    } catch {
-      setStatus({ type: "error", message: "Network error – please check your connection and try again." });
+    if (data.website || Date.now() - data.startedAt < 3000) {
+      setStatus({ type: "error", message: "Please wait a moment and try again." });
+      return;
+    }
+    const result = await submitEnquiry(data);
+    if (result.ok) {
+      setStatus({ type: "success" });
+      reset({ name: "", email: "", phone: "", subject: defaultSubject, course: defaultCourse, message: "", website: "", startedAt: Date.now() });
+    } else {
+      setStatus({ type: "error", message: result.message });
     }
   };
 
@@ -138,24 +127,22 @@ export function EnquiryForm({ defaultSubject = "General Enquiry", defaultCourse 
       </div>
 
       <div className="sm:col-span-2" aria-live="polite">
-        <AnimatePresence>
           {status.type === "success" && (
-            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex gap-3 rounded-2xl bg-emerald-50 p-4 text-emerald-800 ring-1 ring-emerald-200">
+            <div className="anim-fade-up flex gap-3 rounded-2xl bg-emerald-50 p-4 text-emerald-800 ring-1 ring-emerald-200">
               <CheckCircle2 className="mt-0.5 size-5 shrink-0" aria-hidden />
               <p>Thank you! Your enquiry has been sent. Our team will get back to you soon.</p>
-            </motion.div>
+            </div>
           )}
           {status.type === "error" && (
-            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex gap-3 rounded-2xl bg-red-50 p-4 text-red-800 ring-1 ring-red-200">
+            <div className="anim-fade-up flex gap-3 rounded-2xl bg-red-50 p-4 text-red-800 ring-1 ring-red-200">
               <AlertCircle className="mt-0.5 size-5 shrink-0" aria-hidden />
               <p>
                 {status.message} You can also call{" "}
                 <a href={site.phoneHref} className="font-semibold underline">{site.phone}</a> or email{" "}
                 <a href={site.emailHref} className="font-semibold underline">{site.email}</a>.
               </p>
-            </motion.div>
+            </div>
           )}
-        </AnimatePresence>
       </div>
     </form>
   );

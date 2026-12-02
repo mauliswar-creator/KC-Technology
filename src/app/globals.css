@@ -132,3 +132,63 @@
 .hero-in { animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .hero-word { animation: word-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .page-enter { animation: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* ---- Scroll reveal: CSS only; a tiny observer (RevealObserver) adds .is-visible ---- */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(var(--ry, 28px)) scale(var(--rs, 1)); }
+}
+[data-reveal],
+[data-reveal-group] > [data-reveal-item] { opacity: 0; }
+[data-reveal].is-visible {
+  opacity: 1;
+  animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) backwards;
+}
+[data-reveal-group].is-visible > [data-reveal-item] {
+  --rs: 0.98;
+  opacity: 1;
+  animation: reveal-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--stagger, 0.08s) * var(--i, 0)) backwards;
+}
+[data-reveal-item]:nth-child(2) { --i: 1; }
+[data-reveal-item]:nth-child(3) { --i: 2; }
+[data-reveal-item]:nth-child(4) { --i: 3; }
+[data-reveal-item]:nth-child(5) { --i: 4; }
+[data-reveal-item]:nth-child(6) { --i: 5; }
+[data-reveal-item]:nth-child(7) { --i: 6; }
+[data-reveal-item]:nth-child(8) { --i: 7; }
+[data-reveal-item]:nth-child(9) { --i: 8; }
+[data-reveal-item]:nth-child(10) { --i: 9; }
+[data-reveal-item]:nth-child(n + 11) { --i: 10; }
+
+/* ---- Small CSS entrances for menus, dropdowns and messages ---- */
+@keyframes pop-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes slide-in-right { from { transform: translateX(100%); } }
+@keyframes slide-x { from { opacity: 0; transform: translateX(24px); } }
+.anim-pop { animation: pop-in 0.18s ease-out both; }
+.anim-fade-in { animation: fade-in 0.25s ease-out both; }
+.anim-slide-in { animation: slide-in-right 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-slide-x { animation: slide-x 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* ---- Scroll progress bar: pure CSS scroll-driven animation (hidden where unsupported) ---- */
+@keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.scroll-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 60;
+    height: 2px;
+    transform-origin: left;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-electric), var(--color-cyan));
+    animation: grow-x linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-reveal-group] > [data-reveal-item] { opacity: 1; }
+  .scroll-progress { display: none !important; }
+}

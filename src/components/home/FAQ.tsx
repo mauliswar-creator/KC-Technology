@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { faqs } from "@/data/content";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -61,22 +60,19 @@ export function FAQ() {
                       </span>
                     </button>
                   </h3>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        id={panelId}
-                        role="region"
-                        aria-labelledby={btnId}
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                        className="overflow-hidden"
-                      >
-                        <p className="px-6 pb-6 text-muted">{f.a}</p>
-                      </motion.div>
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={btnId}
+                    className={cn(
+                      "grid transition-[grid-template-rows,opacity] duration-300",
+                      isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
                     )}
-                  </AnimatePresence>
+                  >
+                    <div className="min-h-0 overflow-hidden">
+                      <p className="px-6 pb-6 text-muted">{f.a}</p>
+                    </div>
+                  </div>
                 </li>
               );
             })}
