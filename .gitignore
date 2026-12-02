@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+# next.js build output
+.next/
+out/
+build/
+# env files (secrets)
+.env
+.env*.local
+.env.production
+!.env.example
+# logs & misc
+npm-debug.log*
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+desktop.ini
+Thumbs.db
+.vercel
