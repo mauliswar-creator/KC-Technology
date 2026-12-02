@@ -123,7 +123,6 @@ export function EnquiryForm({ defaultSubject = "General Enquiry", defaultCourse 
             </>
           )}
         </button>
-        <p className="mt-3 text-xs text-muted">We only use your details to respond to this enquiry.</p>
       </div>
 
       <div className="sm:col-span-2" aria-live="polite">

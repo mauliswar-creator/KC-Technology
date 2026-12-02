@@ -20,9 +20,9 @@ export default async function ContactPage({ searchParams }: Search) {
   const course = typeof sp.course === "string" ? sp.course.slice(0, 80) : "";
 
   const cards = [
-    { icon: MapPin, title: "Our Address", links: [{ label: site.address.lines.join(" "), href: mapsLink }], cta: "Tap the address for directions", external: true },
-    { icon: Phone, title: "Phone Numbers", links: site.phones, cta: "Tap a number to call" },
-    { icon: Mail, title: "Email Address", links: [{ label: site.email, href: site.emailHref }], cta: "Tap to send an email" },
+    { icon: MapPin, title: "Our Address", links: [{ label: site.address.lines.join(" "), href: mapsLink }], external: true },
+    { icon: Phone, title: "Phone Numbers", links: site.phones },
+    { icon: Mail, title: "Email Address", links: [{ label: site.email, href: site.emailHref }] },
   ];
 
   return (
@@ -36,7 +36,7 @@ export default async function ContactPage({ searchParams }: Search) {
 
       <section className="relative z-10 -mt-12 pb-8">
         <RevealGroup className="container-x grid gap-5 md:grid-cols-3">
-          {cards.map(({ icon: I, title, links, cta, external }) => (
+          {cards.map(({ icon: I, title, links, external }) => (
             <RevealItem key={title}>
               <div className="card card-hover group flex h-full flex-col p-7">
                 <span className="grid size-12 place-items-center rounded-xl bg-gradient-to-br from-primary to-secondary text-white shadow-glow transition group-hover:scale-110">
