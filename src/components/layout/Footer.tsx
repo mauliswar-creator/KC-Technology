@@ -1,31 +1,25 @@
 import Link from "next/link";
-import { Globe, Mail, MapPin, Phone } from "lucide-react";
+import { Globe, Mail, MapPin, Phone, MessageCircle } from "lucide-react";
 import { mapsLink, site } from "@/data/site";
 import { courses } from "@/data/courses";
-import { itServices, researchServices } from "@/data/content";
 import { Logo } from "@/components/ui/Logo";
 
 const quickLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "IT Courses", href: "/courses" },
-  { label: "Mechanical Engineering", href: "/mechanical-engineering" },
-  { label: "PhD & Research", href: "/phd-research" },
-  { label: "IT Services", href: "/it-services" },
-  { label: "Apply Now", href: "/apply" },
+  { label: "Training & Development", href: "/training-development" },
+  { label: "Courses", href: "/courses" },
+  { label: "Blog", href: "/blog" },
+  { label: "KC Groups", href: "/kc-groups" },
   { label: "Contact Us", href: "/contact" },
 ];
 
-const me = (s: string) => `/mechanical-engineering/${s}`;
-const mechLinks = [
-  { label: "Material Testing & Metallurgy", href: me("material-testing-metallurgy") },
-  { label: "Manufacturing & Heat Treatment", href: me("manufacturing-heat-treatment") },
-  { label: "NDT Training", href: me("non-destructive-testing") },
-  { label: "Welding Inspection", href: me("welding-inspection") },
-  { label: "Corrosion Engineering", href: me("corrosion-engineering") },
-  { label: "API Certification", href: me("api-certification") },
-  { label: "PMI & Hardness Testing", href: me("material-identification-testing") },
-  { label: "Failure Analysis", href: me("failure-analysis") },
+const blogLinks = [
+  { label: "Full Stack Development", href: "/blog/why-full-stack-development-is-a-top-career-choice" },
+  { label: "Python for Beginners", href: "/blog/python-for-beginners-where-to-start" },
+  { label: "Technical Interview Prep", href: "/blog/how-to-prepare-for-your-first-technical-interview" },
+  { label: "AI & Machine Learning", href: "/blog/understanding-ai-and-machine-learning-basics" },
+  { label: "All Articles", href: "/blog" },
 ];
 
 function Column({ title, links }: { title: string; links: { label: string; href: string }[] }) {
@@ -51,12 +45,14 @@ export function Footer() {
       <div aria-hidden className="grid-bg absolute inset-0 opacity-60" />
       <div aria-hidden className="absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-primary/40 blur-3xl" />
       <div className="container-x relative grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:py-20">
+        {/* Brand */}
         <div className="sm:col-span-2 lg:col-span-3">
           <Logo light />
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-slate-400">
-            {site.name} provides IT training, Mechanical Engineering training &amp; certification preparation, research
-            guidance and IT services – helping students, scholars and professionals achieve academic and career success.
+            {site.name} provides professional IT training, technical education and skill development programs –
+            empowering students, graduates and professionals to build meaningful careers.
           </p>
+          <p className="mt-3 text-xs text-slate-500">Part of KC Groups of Companies.</p>
           {site.social.length > 0 && (
             <ul className="mt-6 flex gap-3">
               {site.social.map((s) => (
@@ -69,12 +65,13 @@ export function Footer() {
             </ul>
           )}
         </div>
+
+        {/* Quick Links */}
         <div className="lg:col-span-2">
           <Column title="Quick Links" links={quickLinks} />
         </div>
-        <div className="lg:col-span-2">
-          <Column title="Mechanical Engineering" links={mechLinks} />
-        </div>
+
+        {/* Courses */}
         <div className="lg:col-span-2">
           <Column
             title="IT Courses"
@@ -84,13 +81,14 @@ export function Footer() {
             ]}
           />
         </div>
-        <div className="lg:col-span-1">
-          <Column title="Research" links={researchServices.map((s) => ({ label: s.title, href: `/phd-research#${s.id}` }))} />
-          <div className="mt-8">
-            <Column title="IT Services" links={itServices.slice(0, 3).map((s) => ({ label: s.title, href: `/it-services#${s.id}` }))} />
-          </div>
-        </div>
+
+        {/* Blog */}
         <div className="lg:col-span-2">
+          <Column title="Blog" links={blogLinks} />
+        </div>
+
+        {/* Contact */}
+        <div className="lg:col-span-3">
           <h3 className="mb-5 text-sm font-semibold uppercase tracking-[0.14em] text-white">Get in touch</h3>
           <ul className="space-y-4 text-sm">
             <li>
@@ -112,6 +110,11 @@ export function Footer() {
               </a>
             </li>
             <li>
+              <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-slate-400 hover:text-green-400">
+                <MessageCircle className="size-4 shrink-0 text-green-400" aria-hidden /> WhatsApp Us
+              </a>
+            </li>
+            <li>
               <a href={site.domainUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-slate-400 hover:text-cyan">
                 <Globe className="size-4 shrink-0 text-cyan" aria-hidden /> {site.domainLabel}
               </a>
@@ -119,9 +122,10 @@ export function Footer() {
           </ul>
         </div>
       </div>
+
       <div className="relative border-t border-white/10">
         <div className="container-x flex flex-col items-center justify-between gap-2 py-6 text-center text-xs text-slate-500 sm:flex-row sm:text-left">
-          <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {site.name}. All rights reserved. Part of KC Groups of Companies.</p>
           <p>{site.tagline}</p>
         </div>
       </div>

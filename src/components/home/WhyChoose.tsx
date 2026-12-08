@@ -1,31 +1,42 @@
+import { GraduationCap, Briefcase, Wrench, Users } from "lucide-react";
 import { whyChoose } from "@/data/content";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Icon } from "@/components/ui/Icon";
-import { RevealGroup, RevealItem } from "@/components/animations/Reveal";
-import { AnimatedBackground } from "@/components/animations/AnimatedBackground";
+import { Reveal, RevealGroup, RevealItem } from "@/components/animations/Reveal";
+
+const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+  GraduationCap,
+  Briefcase,
+  Wrench,
+  Users,
+};
 
 export function WhyChoose() {
   return (
-    <section className="section relative isolate overflow-hidden text-white">
-      <AnimatedBackground />
-      <div className="container-x relative">
-        <SectionHeading
-          dark
-          eyebrow="Why Choose Us"
-          title="Transform Your Life Through an Educational Career"
-          text="We believe in empowering students and professionals with knowledge that makes a difference. Our programs help you achieve your academic, professional, and personal goals."
-        />
-        <RevealGroup className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {whyChoose.map((w) => (
-            <RevealItem key={w.title} className="glass group relative overflow-hidden rounded-3xl p-7 transition duration-500 hover:-translate-y-2 hover:bg-white/15">
-              <div aria-hidden className="absolute -bottom-16 -right-16 size-40 rounded-full bg-cyan/20 blur-2xl transition duration-500 group-hover:bg-cyan/40" />
-              <span className="relative grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-electric to-cyan text-navy transition duration-500 group-hover:-rotate-6 group-hover:scale-110">
-                <Icon name={w.icon} className="size-7" />
-              </span>
-              <h3 className="relative mt-6 text-lg font-bold">{w.title}</h3>
-              <p className="relative mt-3 text-sm leading-relaxed text-slate-300">{w.text}</p>
-            </RevealItem>
-          ))}
+    <section className="section bg-white">
+      <div className="container-x">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Why KC Technology"
+            title="What Sets Our Training Apart"
+            center
+          />
+        </Reveal>
+
+        <RevealGroup className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {whyChoose.map((item) => {
+            const Icon = iconMap[item.icon] ?? GraduationCap;
+            return (
+              <RevealItem key={item.title}>
+                <div className="card card-hover flex flex-col items-start rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
+                  <div className="mb-5 flex size-12 items-center justify-center rounded-xl bg-primary text-white shadow-glow">
+                    <Icon className="size-6" aria-hidden />
+                  </div>
+                  <h3 className="mb-2 text-lg font-bold text-ink">{item.title}</h3>
+                  <p className="text-sm leading-relaxed text-muted">{item.text}</p>
+                </div>
+              </RevealItem>
+            );
+          })}
         </RevealGroup>
       </div>
     </section>

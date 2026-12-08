@@ -5,8 +5,8 @@ import { Button } from "@/components/ui/Button";
 import { CTASection } from "@/components/home/CTASection";
 
 export const metadata = pageMeta(
-  "IT Courses",
-  "Professional IT courses in Trichy: Full Stack, AI & Data Science, AI/ML/DL with Python, Cybersecurity, C, C++, Java, Python, .NET & Java frameworks, MS Office + Tally, interview preparation, projects and internships.",
+  "Courses",
+  "Professional IT training courses in Trichy: Full Stack, AI & Data Science, Python, Cybersecurity, C, C++, Java, .NET, MS Office + Tally, interview preparation, projects and internships.",
   "/courses",
 );
 
@@ -16,10 +16,10 @@ export default function CoursesPage() {
       <PageHero
         eyebrow="IT Courses"
         title={<>Career-focused courses with <span className="text-gradient">hands-on learning.</span></>}
-        text="Search and filter our programs. Open any course for details, or send an enquiry for fees, duration and batch timings."
-        crumbs={[{ label: "IT Courses" }]}
+        text="Browse all training programs. Open any course for details, or contact us for fees, duration and batch schedules."
+        crumbs={[{ label: "Courses" }]}
       >
-        <Button href="/apply" arrow>Apply Now</Button>
+        <Button href="/contact#enquiry" arrow>Enquire Now</Button>
         <Button href="/contact?subject=IT%20Courses" variant="ghost">Ask about a course</Button>
       </PageHero>
       <section className="section bg-white">
@@ -27,7 +27,7 @@ export default function CoursesPage() {
           <CourseExplorer showSearch />
         </div>
       </section>
-      <CTASection title="Not sure which course fits you?" text="Tell us your background and goals – we'll help you choose the right program." />
+      <CTASection />
     </>
   );
 }

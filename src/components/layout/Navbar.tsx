@@ -111,8 +111,8 @@ export function Navbar() {
 
         <div className="flex items-center gap-3">
           <span className="hidden sm:block">
-            <Button href="/apply" className="min-h-10 whitespace-nowrap px-5 py-2">
-              Apply Now
+            <Button href="/contact#enquiry" className="min-h-10 whitespace-nowrap px-5 py-2">
+              Enquire Now
             </Button>
           </span>
           <button

@@ -1,98 +1,103 @@
-import { AlertTriangle, Compass, Eye, Target } from "lucide-react";
-import { about, researchFields } from "@/data/content";
+import { Compass, Eye, Target } from "lucide-react";
+import { about } from "@/data/content";
 import { pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/layout/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { Reveal, RevealGroup, RevealItem } from "@/components/animations/Reveal";
-import { TechCollage } from "@/components/home/TechCollage";
-import { ServicesSection } from "@/components/home/ServicesSection";
 import { WhyChoose } from "@/components/home/WhyChoose";
 import { CTASection } from "@/components/home/CTASection";
 
 export const metadata = pageMeta(
   "About Us",
-  "Learn about KC Technology, Trichy – IT training, research guidance and technology solutions. Our mission, vision, goals and training approach.",
+  "Learn about KC Technology, Trichy – professional IT training and skill development. Our mission, vision and learning approach.",
   "/about",
 );
+
+const values = [
+  { icon: Target, title: "Mission", text: about.mission },
+  { icon: Eye, title: "Vision", text: about.vision },
+  { icon: Compass, title: "Goals", text: about.goals },
+];
 
 export default function AboutPage() {
   return (
     <>
       <PageHero
         eyebrow="About KC Technology"
-        title={<>Innovation, research &amp; education – <span className="text-gradient">under one roof.</span></>}
+        title={<>Professional Training &amp; <span className="text-gradient">Skill Development.</span></>}
         text={about.intro}
         crumbs={[{ label: "About Us" }]}
       />
 
+      {/* Overview */}
       <section className="section overflow-hidden bg-white">
-        <div className="container-x grid items-center gap-14 lg:grid-cols-2">
-          <div>
-            <SectionHeading align="left" eyebrow="Organization Overview" title="Who we are" />
-            <Reveal delay={0.1} className="mt-6 space-y-4 text-muted">
-              {about.overview.map((p) => (
-                <p key={p.slice(0, 20)}>{p}</p>
-              ))}
+        <div className="container-x">
+          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+            <Reveal>
+              <SectionHeading eyebrow="Who We Are" title="About KC Technology" />
+              <div className="mt-6 space-y-4 text-muted leading-relaxed">
+                {about.overview.map((p, i) => <p key={i}>{p}</p>)}
+              </div>
+              <p className="mt-6 rounded-2xl border-l-4 border-primary bg-light p-5 text-sm text-ink leading-relaxed">
+                {about.caution}
+              </p>
             </Reveal>
-            <Reveal delay={0.2} className="mt-6 flex flex-wrap gap-2">
-              {researchFields.map((f) => (
-                <span key={f} className="rounded-full bg-light px-3 py-1 text-sm font-medium text-primary ring-1 ring-primary/10">{f}</span>
+            <RevealGroup className="grid gap-5">
+              {about.approach.map((a) => (
+                <RevealItem key={a.title}>
+                  <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm transition hover:shadow-md">
+                    <h3 className="mb-2 font-bold text-ink capitalize">{a.title}</h3>
+                    <p className="text-sm leading-relaxed text-muted">{a.text}</p>
+                  </div>
+                </RevealItem>
               ))}
-            </Reveal>
+            </RevealGroup>
           </div>
-          <Reveal>
-            <TechCollage />
-          </Reveal>
         </div>
       </section>
 
-      <section className="section bg-light/60">
+      {/* Mission, Vision, Goals */}
+      <section className="section bg-slate-50">
         <div className="container-x">
-          <SectionHeading eyebrow="Purpose" title="Mission, Vision & Goals" />
-          <RevealGroup className="mt-14 grid gap-6 md:grid-cols-3">
-            {[
-              { icon: Target, title: "Mission", text: about.mission },
-              { icon: Eye, title: "Vision", text: about.vision },
-              { icon: Compass, title: "Goals", text: about.goals },
-            ].map(({ icon: I, title, text }) => (
-              <RevealItem key={title} className="card card-hover p-8">
-                <span className="grid size-12 place-items-center rounded-xl bg-gradient-to-br from-primary to-cyan text-white"><I className="size-6" aria-hidden /></span>
-                <h3 className="mt-6 text-xl font-bold">Our {title}</h3>
-                <p className="mt-3 text-muted">{text}</p>
+          <Reveal>
+            <SectionHeading eyebrow="Our Foundation" title="Mission, Vision &amp; Goals" center />
+          </Reveal>
+          <RevealGroup className="mt-12 grid gap-7 md:grid-cols-3">
+            {values.map(({ icon: Icon, title, text }) => (
+              <RevealItem key={title}>
+                <div className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition hover:shadow-md">
+                  <div className="mb-5 flex size-12 items-center justify-center rounded-xl bg-primary text-white">
+                    <Icon className="size-6" aria-hidden />
+                  </div>
+                  <h3 className="mb-3 text-xl font-bold text-ink">{title}</h3>
+                  <p className="flex-1 text-sm leading-relaxed text-muted">{text}</p>
+                </div>
               </RevealItem>
             ))}
           </RevealGroup>
         </div>
       </section>
 
+      <WhyChoose />
+
+      {/* KC Groups relationship */}
       <section className="section bg-white">
         <div className="container-x">
-          <SectionHeading eyebrow="Training Approach" title="How we teach and mentor" text="Educational services built around understanding, practice, and professional growth." />
-          <RevealGroup className="relative mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {about.approach.map((a, i) => (
-              <RevealItem key={a.title} className="card card-hover relative p-7">
-                <span className="font-display text-sm font-bold text-primary">STEP 0{i + 1}</span>
-                <h3 className="mt-3 text-lg font-bold">{a.title}</h3>
-                <p className="mt-2 text-sm text-muted">{a.text}</p>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-          <Reveal className="mx-auto mt-12 flex max-w-3xl gap-4 rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-900">
-            <AlertTriangle className="mt-0.5 size-6 shrink-0" aria-hidden />
-            <div>
-              <h3 className="font-bold">A word of caution</h3>
-              <p className="mt-1 text-sm">{about.caution}</p>
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <SectionHeading
+              eyebrow="Part of Something Bigger"
+              title="KC Technology &amp; KC Groups"
+              description="KC Technology is one of five organisations within KC Groups of Companies – a multi-sector business ecosystem bringing together research, technology, training, electronics, food and social initiatives."
+              center
+            />
+            <div className="mt-8">
+              <Button href="/kc-groups" variant="secondary" arrow>Learn About KC Groups</Button>
             </div>
           </Reveal>
         </div>
       </section>
 
-      <ServicesSection />
-      <WhyChoose />
-      <div className="bg-white pt-20 text-center">
-        <Button href="/contact" arrow>Talk to our team</Button>
-      </div>
       <CTASection />
     </>
   );

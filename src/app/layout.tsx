@@ -14,17 +14,17 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakart
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} | IT Courses, Mechanical Engineering Training, PhD Research & IT Services in Trichy`, template: `%s | ${site.name}` },
+  title: { default: `${site.name} | Professional IT Training & Skill Development in Trichy`, template: `%s | ${site.name}` },
   description: site.description,
   applicationName: site.name,
-  keywords: ["KC Technology", "Trichy", "IT courses", "mechanical engineering training", "NDT training", "welding inspection", "API 510", "API 570", "API 653", "corrosion engineering", "PhD assistance", "thesis writing", "final year projects", "website development", "Python course", "AI course"],
+  keywords: ["KC Technology", "Trichy", "IT training", "skill development", "AI course", "data science", "full stack development", "Python course", "cybersecurity", "final year projects", "internship", "KC Groups", "technical education"],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: site.name,
     locale: "en_IN",
     url: "/",
-    title: `${site.name} | IT Courses, Mechanical Engineering, PhD Research & IT Services`,
+    title: `${site.name} | Professional IT Training & Skill Development`,
     description: site.description,
   },
   twitter: { card: "summary_large_image" },

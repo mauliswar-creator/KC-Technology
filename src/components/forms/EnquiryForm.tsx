@@ -35,7 +35,7 @@ function Field({ id, label, error, children, className }: { id: string; label: s
   );
 }
 
-export function EnquiryForm({ defaultSubject = "General Enquiry", defaultCourse = "", submitLabel = "Send Enquiry", courseLabel = "Course / Service (optional)", coursePlaceholder = "e.g. Python, PhD Assistance, NDT" }: Props) {
+export function EnquiryForm({ defaultSubject = "General Enquiry", defaultCourse = "", submitLabel = "Send Enquiry", courseLabel = "Interested Program (optional)", coursePlaceholder = "e.g. Python, Full Stack, AI & Data Science" }: Props) {
   const [status, setStatus] = useState<Status>({ type: "idle" });
   const {
     register,
@@ -55,7 +55,7 @@ export function EnquiryForm({ defaultSubject = "General Enquiry", defaultCourse 
 
   const onSubmit = async (data: EnquiryInput) => {
     setStatus({ type: "idle" });
-    if (data.website || Date.now() - data.startedAt < 3000) {
+    if (data.website || Date.now() - (data.startedAt ?? 0) < 3000) {
       setStatus({ type: "error", message: "Please wait a moment and try again." });
       return;
     }

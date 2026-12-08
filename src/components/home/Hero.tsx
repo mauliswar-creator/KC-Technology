@@ -1,86 +1,109 @@
-import { BookOpen, Code2, Cog, Microscope } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { AnimatedBackground } from "@/components/animations/AnimatedBackground";
-import { HeroVisual } from "@/components/three/HeroVisual";
+import { Logo } from "@/components/ui/Logo";
+import Link from "next/link";
 
-const words = ["Empowering", "Your", "Future", "Through"];
-const accent = ["Technology,", "Innovation", "&", "Education."];
-
-const pills = [
-  { icon: BookOpen, label: "IT Courses" },
-  { icon: Cog, label: "Mechanical Engineering" },
-  { icon: Microscope, label: "PhD & Research" },
-  { icon: Code2, label: "IT Services & Projects" },
-];
-
-/**
- * Server-rendered hero. Entrance animations are pure CSS (`hero-in`), so the
- * headline is painted from the HTML without waiting for JavaScript; only the
- * 3D visual is a client component, and it loads lazily.
- */
 export function Hero() {
-  const d = (i: number) => ({ animationDelay: `${0.1 + i * 0.06}s` });
   return (
-    <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden pb-16 pt-32 text-white lg:pt-28">
-      <AnimatedBackground />
-      <div className="container-x relative grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-        <div>
-          <p className="hero-in glass mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-cyan sm:text-sm">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-cyan opacity-70" />
-              <span className="relative inline-flex size-2 rounded-full bg-cyan" />
-            </span>
-            KC Technology — Empowering Ideas, Building Technology, Advancing Research
-          </p>
+    <section
+      className="relative min-h-[92vh] flex items-center overflow-hidden bg-gradient-to-br from-[#102A56] via-[#1a3a72] to-[#2563EB]"
+      aria-label="Hero"
+    >
+      {/* Background dot pattern */}
+      <div
+        aria-hidden
+        className="absolute inset-0 opacity-10"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.4) 1px, transparent 0)",
+          backgroundSize: "36px 36px",
+        }}
+      />
+      <div aria-hidden className="absolute -top-32 -left-32 h-[500px] w-[500px] rounded-full bg-blue-500/20 blur-[120px]" />
+      <div aria-hidden className="absolute -bottom-32 -right-16 h-[400px] w-[400px] rounded-full bg-cyan-400/15 blur-[100px]" />
 
-          <h1 className="text-[2.5rem] font-extrabold leading-[1.05] sm:text-6xl xl:text-7xl">
-            {words.map((w, i) => (
-              <span key={w} style={d(i)} className="hero-word mr-[0.25em] inline-block">{w}</span>
-            ))}
-            <br className="hidden sm:block" />
-            {accent.map((w, i) => (
-              <span key={w} style={d(i + words.length)} className="hero-word text-gradient mr-[0.25em] inline-block">{w}</span>
-            ))}
-          </h1>
+      <div className="container-x relative z-10 py-24 lg:py-32">
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+          {/* Left: text */}
+          <div className="space-y-8">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm text-white/90 backdrop-blur-sm">
+              <span className="size-2 rounded-full bg-cyan-400 animate-pulse" />
+              KC Technology – Training &amp; Development
+            </div>
 
-          <p style={{ animationDelay: "0.6s" }} className="hero-in mt-6 max-w-xl text-base text-slate-300 sm:text-lg">
-            Discover professional courses, mechanical engineering training, advanced research assistance, and innovative
-            IT solutions designed to transform your skills and ideas into real-world success.
-          </p>
+            <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl xl:text-6xl">
+              Empowering Skills.{" "}
+              <span className="text-cyan-300">Building Knowledge.</span>{" "}
+              Advancing Careers.
+            </h1>
 
-          <div style={{ animationDelay: "0.7s" }} className="hero-in mt-9 flex flex-wrap gap-3">
-            <Button href="/courses" arrow>Explore Courses</Button>
-            <Button href="/it-services" variant="light">Explore Our Services</Button>
-            <Button href="/contact" variant="ghost">Contact Us</Button>
+            <p className="max-w-xl text-lg leading-relaxed text-blue-100">
+              KC Technology provides professional training, technical education and skill development through
+              structured learning programs designed to support students, graduates and aspiring professionals.
+            </p>
+
+            <div className="flex flex-wrap gap-4">
+              <Button href="/training-development" variant="light" arrow>
+                Explore Our Programs
+              </Button>
+              <Button href="/contact" variant="ghost">
+                Contact Us
+              </Button>
+            </div>
+
+            <div className="flex flex-wrap gap-8 pt-4 border-t border-white/10">
+              {[
+                { label: "Training Programs", value: "13+" },
+                { label: "Skill Areas", value: "5+" },
+                { label: "Learning Tracks", value: "4+" },
+              ].map(({ label, value }) => (
+                <div key={label}>
+                  <p className="text-3xl font-bold text-cyan-300">{value}</p>
+                  <p className="text-sm text-blue-200">{label}</p>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <ul style={{ animationDelay: "0.85s" }} className="hero-in mt-12 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-300">
-            {pills.map(({ icon: I, label }) => (
-              <li key={label} className="flex items-center gap-2">
-                <span className="grid size-8 place-items-center rounded-lg bg-white/10 ring-1 ring-white/15">
-                  <I className="size-4 text-cyan" aria-hidden />
-                </span>
-                {label}
-              </li>
-            ))}
-          </ul>
-        </div>
+          {/* Right: visual course card */}
+          <div className="relative hidden lg:block">
+            <div className="relative mx-auto max-w-md">
+              <div className="rounded-3xl border border-white/20 bg-white/10 p-8 shadow-2xl backdrop-blur-md">
+                <div className="mb-6 flex items-center justify-center">
+                  <Logo light className="h-16 w-auto" />
+                </div>
+                <div className="space-y-3">
+                  {[
+                    "AI & Data Science",
+                    "Full Stack Development",
+                    "Python Programming",
+                    "Cybersecurity",
+                    "Interview Preparation",
+                  ].map((course) => (
+                    <div
+                      key={course}
+                      className="flex items-center gap-3 rounded-xl bg-white/10 px-4 py-3 text-sm text-white"
+                    >
+                      <span className="size-2 rounded-full bg-cyan-400 shrink-0" />
+                      {course}
+                    </div>
+                  ))}
+                </div>
+                <Link
+                  href="/courses"
+                  className="mt-6 block w-full rounded-xl bg-cyan-400 py-3 text-center text-sm font-semibold text-[#102A56] transition hover:bg-cyan-300"
+                >
+                  View All Courses →
+                </Link>
+              </div>
 
-        <div style={{ animationDelay: "0.3s" }} className="hero-in relative mx-auto aspect-square w-full max-w-[34rem]">
-          <div aria-hidden className="absolute inset-[12%] rounded-full bg-secondary/30 blur-3xl" />
-          <HeroVisual />
+              <div className="absolute -top-4 -right-4 rounded-2xl border border-white/20 bg-white/15 px-4 py-3 text-center shadow-lg backdrop-blur-md">
+                <p className="text-xs text-blue-200">Part of</p>
+                <p className="text-sm font-bold text-white">KC Groups</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-
-      <a
-        href="#about"
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs text-slate-400 hover:text-white sm:flex"
-      >
-        Scroll
-        <span className="flex h-9 w-5 justify-center rounded-full border border-white/30 pt-1.5">
-          <span className="size-1 animate-bounce rounded-full bg-cyan" />
-        </span>
-      </a>
     </section>
   );
 }

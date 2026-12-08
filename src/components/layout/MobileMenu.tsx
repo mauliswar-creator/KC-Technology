@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ChevronDown, Mail, Phone, X } from "lucide-react";
+import { ChevronDown, Mail, MessageCircle, Phone, X } from "lucide-react";
 import { nav, site } from "@/data/site";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
@@ -90,7 +90,7 @@ export function MobileMenu({ open, onClose, isActive }: Props) {
           })}
         </ul>
         <div className="mt-auto space-y-3 pt-8">
-          <Button href="/apply" className="w-full">Apply Now</Button>
+          <Button href="/contact#enquiry" className="w-full">Enquire Now</Button>
           {site.phones.map((p) => (
             <a key={p.href} href={p.href} className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-slate-600 ring-1 ring-slate-200">
               <Phone className="size-4 text-primary" aria-hidden /> {p.label}
@@ -98,6 +98,9 @@ export function MobileMenu({ open, onClose, isActive }: Props) {
           ))}
           <a href={site.emailHref} className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-slate-600 ring-1 ring-slate-200">
             <Mail className="size-4 text-primary" aria-hidden /> {site.email}
+          </a>
+          <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-slate-600 ring-1 ring-green-200 bg-green-50">
+            <MessageCircle className="size-4 text-green-600" aria-hidden /> WhatsApp Us
           </a>
         </div>
       </aside>

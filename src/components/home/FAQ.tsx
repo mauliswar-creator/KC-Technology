@@ -1,83 +1,61 @@
 "use client";
 
-import { useId, useState } from "react";
-import { Plus } from "lucide-react";
+import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { faqs } from "@/data/content";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/animations/Reveal";
-import { cn } from "@/lib/utils";
 
 export function FAQ() {
-  const [open, setOpen] = useState<number | null>(0);
-  const base = useId();
+  const [open, setOpen] = useState<number>(0);
 
   return (
-    <section className="section bg-white">
-      <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <SectionHeading
-            align="left"
-            eyebrow="FAQ"
-            title="Frequently Asked Questions"
-            text="Answers about our courses, research support, IT services, and how to enquire."
-          />
-          <Reveal delay={0.15} className="mt-8">
-            <Button href="/contact" arrow>Ask a question</Button>
-          </Reveal>
-        </div>
+    <section className="section bg-slate-50">
+      <div className="container-x">
         <Reveal>
-          <ul className="space-y-3">
-            {faqs.map((f, i) => {
-              const isOpen = open === i;
-              const btnId = `${base}-q${i}`;
-              const panelId = `${base}-a${i}`;
-              return (
-                <li
-                  key={f.q}
-                  className={cn(
-                    "rounded-2xl border bg-white transition duration-300",
-                    isOpen ? "border-primary/30 shadow-glow" : "border-slate-200 hover:border-primary/20",
-                  )}
-                >
-                  <h3>
-                    <button
-                      id={btnId}
-                      type="button"
-                      aria-expanded={isOpen}
-                      aria-controls={panelId}
-                      onClick={() => setOpen(isOpen ? null : i)}
-                      className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left text-base font-semibold sm:text-lg"
-                    >
-                      {f.q}
-                      <span
-                        className={cn(
-                          "grid size-9 shrink-0 place-items-center rounded-full transition duration-300",
-                          isOpen ? "rotate-45 bg-primary text-white" : "bg-light text-primary",
-                        )}
-                      >
-                        <Plus className="size-4" aria-hidden />
-                      </span>
-                    </button>
-                  </h3>
-                  <div
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={btnId}
-                    className={cn(
-                      "grid transition-[grid-template-rows,opacity] duration-300",
-                      isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
-                    )}
-                  >
-                    <div className="min-h-0 overflow-hidden">
-                      <p className="px-6 pb-6 text-muted">{f.a}</p>
-                    </div>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+          <SectionHeading
+            eyebrow="FAQs"
+            title="Frequently Asked Questions"
+            center
+          />
         </Reveal>
+
+        <div className="mx-auto mt-10 max-w-2xl space-y-3">
+          {faqs.map((faq, i) => {
+            const isOpen = open === i;
+            return (
+              <div
+                key={i}
+                className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+              >
+                <button
+                  id={`faq-btn-${i}`}
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-panel-${i}`}
+                  onClick={() => setOpen(isOpen ? -1 : i)}
+                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-semibold text-ink hover:text-primary transition-colors"
+                >
+                  <span>{faq.q}</span>
+                  <ChevronDown
+                    className={`size-5 shrink-0 text-muted transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+                    aria-hidden
+                  />
+                </button>
+                <div
+                  id={`faq-panel-${i}`}
+                  role="region"
+                  aria-labelledby={`faq-btn-${i}`}
+                  className="grid transition-all duration-300"
+                  style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
+                >
+                  <div className="overflow-hidden">
+                    <p className="px-6 pb-5 text-sm leading-relaxed text-muted">{faq.a}</p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
